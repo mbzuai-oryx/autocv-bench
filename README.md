@@ -27,6 +27,7 @@
 </p>
 
 <p align="center">
+  <a href="#"><img src="https://img.shields.io/badge/arXiv-Paper-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="Paper"></a>
   <a href="https://mbzuai-oryx.github.io/autocv-bench/"><img src="https://img.shields.io/badge/Project-Page-E2691B?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Page"></a>
   <a href="#news"><img src="https://img.shields.io/badge/Code_%26_Benchmark-Coming_Soon-D23F6A?style=for-the-badge&logo=github&logoColor=white" alt="Code and Benchmark: Coming Soon"></a>
 </p>
@@ -35,6 +36,7 @@
 
 **🔥 [Dec 2026]**
 
+- [x] 📄 **Paper and project page are out!** [Explore the problems, findings and results](https://mbzuai-oryx.github.io/autocv-bench/)
 - [ ] 🚀 **Code and benchmark are coming soon.** Watch this repository for the release.
 
 ## Overview
