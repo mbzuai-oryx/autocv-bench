@@ -195,11 +195,15 @@ const nb = s => esc(s).replace(/-/g, "\u2011");
 const SMALL = new Set(["a", "an", "the", "and", "or", "nor", "but", "of", "in", "on", "at", "to", "by", "for", "per", "vs.", "via", "as", "from", "with"]);
 const titleCase = s => s.split(" ").map((w, i, a) => i && i < a.length - 1 && SMALL.has(w) ? w
   : w.split("-").map((p, j) => j && SMALL.has(p) ? p : p.charAt(0).toUpperCase() + p.slice(1)).join("-")).join(" ");
+
+const GAL_SHORT = { t30: "Aerial damage mapping", n05: "Power-line inspection", t09: "Pothole detection-tracking",
+  t29: "Small species recognition", e22: "Camera-trap classification", e24: "Sports tracking & events", e16: "Lymph-node metastasis",
+  e07: "X-ray casting defects", e21: "Surgical workflow", n04: "Robotic pick damage" };
 function renderGal(el, key, dark) {
   el.innerHTML = CAT[key].map(([id, name, col, desc]) => {
     const ts = T.filter(t => t[key] === id);
     return `<div class="gc first" style="--c:${col}"><div class="gt"><b>${nb(titleCase(name))}</b>${desc ? `<small>${esc(desc)}</small>` : ""}</div></div>` +
-      ts.map(t => `<div class="gc" style="--c:${col}"><button class="tile" type="button" data-id="${esc(t.id)}"><span class="tm"><img src="assets/tiles/${esc(t.id)}.jpg" alt="" width="360" height="240"></span><span class="tlab">${nb(t.name)}</span></button></div>`).join("");
+      ts.map(t => `<div class="gc" style="--c:${col}"><button class="tile" type="button" data-id="${esc(t.id)}"><span class="tm"><img src="assets/tiles/${esc(t.id)}.jpg" alt="" width="360" height="240"></span><span class="tlab">${nb(GAL_SHORT[t.id] || t.name)}</span></button></div>`).join("");
   }).join("");
 }
 const GALS = [[$("#gal"), "group-seg", true]];
