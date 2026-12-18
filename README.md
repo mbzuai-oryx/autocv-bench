@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <a href="#"><img src="https://img.shields.io/badge/arXiv-Paper-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="Paper"></a>
+  <a href="https://arxiv.org/abs/2612.29408"><img src="https://img.shields.io/badge/arXiv-Paper-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="Paper"></a>
   <a href="https://mbzuai-oryx.github.io/autocv-bench/"><img src="https://img.shields.io/badge/Project-Page-E2691B?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Page"></a>
   <a href="#news"><img src="https://img.shields.io/badge/Code_%26_Benchmark-Coming_Soon-D23F6A?style=for-the-badge&logo=github&logoColor=white" alt="Code and Benchmark: Coming Soon"></a>
 </p>
@@ -87,7 +87,7 @@ If you find this work useful, please cite:
              Deria, Ankan and Abuhani, Diaa Addeen and Hany, Mazen and Muhammad, Jaseel and
              Maani, Fadillah Adamsyah and Zama, Md Haider and Ren, Bin and Shah, Mubarak and
              Yang, Ming-Hsuan and Cholakkal, Hisham and Khan, Fahad Shahbaz and Khan, Salman},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.29408},
   year    = {2026}
 }
 ```
