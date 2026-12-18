@@ -4,6 +4,415 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AutoCV-Bench</title>
+<meta name="claude:search" content="Project page for the AutoCV-Bench research paper, a benchmark of 46 real-world computer vision problems that frontier AI models must solve by building their own vision systems. Visitors explore a gallery of the problems, the two evaluation settings, key findings, scores, cost and engineering styles in interactive charts. White academic project page with orange accents, like a paper website or research landing page.">
+<meta name="description" content="AutoCV-Bench: 46 application-level computer vision problems for evaluating whether frontier models can autonomously build deployable vision systems.">
+<meta name="theme-color" content="#fcfbf9">
+<link rel="preload" href="assets/fonts/optimistic-variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/oracle.css">
+<link rel="stylesheet" href="css/pose_story.css">
+<link rel="stylesheet" href="css/container_story.css">
+<link rel="stylesheet" href="css/mobile.css">
 </head>
-<body></body>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plan" viewBox="0 0 24 24"><path d="M9 3.5h6v3H9z"/><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-impl" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></symbol>
+  <symbol id="i-exec" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9.5 2.5v3M14.5 2.5v3M9.5 18.5v3M14.5 18.5v3M2.5 9.5h3M2.5 14.5h3M18.5 9.5h3M18.5 14.5h3"/></symbol>
+  <symbol id="i-intp" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="m3 15 5-5 4 4 3-3 6 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol>
+  <symbol id="i-oracle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8V5.6a2.1 2.1 0 0 1 2.1-2.1H8M16 3.5h2.4a2.1 2.1 0 0 1 2.1 2.1V8M20.5 16v2.4a2.1 2.1 0 0 1-2.1 2.1H16M8 20.5H5.6a2.1 2.1 0 0 1-2.1-2.1V16"/><path d="M5.6 12c1.7-2.9 3.9-4.4 6.4-4.4s4.7 1.5 6.4 4.4c-1.7 2.9-3.9 4.4-6.4 4.4S7.3 14.9 5.6 12z" fill="currentColor" fill-opacity=".16"/></g><circle cx="12" cy="12" r="2.3" fill="currentColor"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l5 3.5V10l5 3.5V6h3l1 15M3 21h18M7 17h2M12 17h2"/><path d="M17 21V4h3v17"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 20c0-9 6-15 15-15 0 9-6 15-15 15z"/><path d="M5 20c3.5-4 7-7 10.5-9.5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></symbol>
+  <symbol id="i-health" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.5c0 5.8-7.5 10.4-7.5 10.4z"/><path d="M8 12.5h2.2l1.3-2.4 1.8 4.4 1.2-2h1.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.8 2.6 2.8 14.4 0 17M12 3.5c-2.8 2.6-2.8 14.4 0 17"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16.5V13l2-5.2A1.5 1.5 0 0 1 7.4 7h9.2a1.5 1.5 0 0 1 1.4.8L20 13v3.5z"/><path d="M4 13h16M7 16.5V19M17 16.5V19M7.5 10h9"/></symbol>
+</svg>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="#top" aria-label="MBZUAI, back to top"><img src="assets/brand/mbzuai.svg" alt="MBZUAI"></a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#settings">Method</a><a href="#findings">Findings</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#styles">Strategies</a><a href="#oracle">Visual Oracle</a><a href="#citation">Citation</a>
+    </nav>
+  </div>
+</header>
+<nav class="side-nav" aria-label="Page sections">
+  <a href="#settings" aria-label="Method"><span class="label">Method</span></a>
+  <a href="#findings" aria-label="Key Findings"><span class="label">Key Findings</span></a>
+  <a href="#benchmark" aria-label="Benchmark"><span class="label">Benchmark</span></a>
+  <a href="#results" aria-label="Results"><span class="label">Results</span></a>
+  <a href="#styles" aria-label="Strategies"><span class="label">Strategies</span></a>
+  <a href="#oracle" aria-label="Visual Oracle"><span class="label">Visual Oracle</span></a>
+  <a href="#citation" aria-label="Citation"><span class="label">Citation</span></a>
+</nav>
+
+<main id="top">
+
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
+  <div class="shell hero-inner">
+    <h1 class="title">
+      <span class="title-lead grad">AutoCV-Bench</span>
+      <span class="title-rest">Can Frontier Models Autonomously Solve Computer Vision Problems?</span>
+    </h1>
+    <p class="authors">
+      <span><a href="https://scholar.google.com/citations?user=yhDdEuEAAAAJ&amp;hl=en">Hanoona Rasheed</a><sup>1</sup></span>
+      <span><a href="https://scholar.google.com/citations?user=GJp0keYAAAAJ&amp;hl=en">Mohammed Irfan Kurpath</a><sup>1</sup></span>
+      <span>Mohamed Atef Abouelhadid<sup>1</sup></span>
+      <span>Ankan Deria<sup>1</sup></span>
+      <span>Diaa Addeen Abuhani<sup>1</sup></span>
+      <span>Mazen Hany<sup>1</sup></span>
+      <span>Jaseel Muhammad<sup>1</sup></span><i class="lbr" aria-hidden="true"></i>
+      <span>Fadillah Adamsyah Maani<sup>1</sup></span>
+      <span>Md Haider Zama<sup>1</sup></span>
+      <span><a href="https://amazingren.github.io/">Bin Ren</a><sup>1</sup></span>
+      <span><a href="https://www.crcv.ucf.edu/person/mubarak-shah/">Mubarak Shah</a><sup>2</sup></span>
+      <span><a href="https://faculty.ucmerced.edu/mhyang/">Ming-Hsuan Yang</a><sup>3</sup></span>
+      <span><a href="https://scholar.google.com/citations?hl=en&amp;user=bZ3YBRcAAAAJ">Hisham Cholakkal</a><sup>1</sup></span>
+      <span><a href="https://sites.google.com/view/fahadkhans/home">Fahad Shahbaz Khan</a><sup>1,4</sup></span>
+      <span><a href="https://salman-h-khan.github.io/">Salman Khan</a><sup>1,4</sup></span>
+    </p>
+    <p class="affils">
+      <span><sup>1</sup>Mohamed bin Zayed University of Artificial Intelligence</span><span><sup>2</sup>University of Central Florida</span>
+      <span><sup>3</sup>University of California, Merced</span><span><sup>4</sup>Apertix</span>
+    </p>
+    <div class="actions">
+
+      <a class="btn btn-primary" href="#" id="link-paper"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Paper</a>
+      <a class="btn" href="https://github.com/mbzuai-oryx/autocv-bench" id="link-code"><svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>Code &amp; Benchmark</a>
+    </div>
+
+    <div class="story-wrap">
+      <p class="story-h">Research Questions</p>
+      <ol class="story">
+        <li class="sq-flow" aria-hidden="true"></li>
+        <li class="sq-item s1">
+          <span class="sq-node" aria-hidden="true">Q1</span>
+          <div class="sq">
+            <p class="sq-q">Which computer vision problems can<br class="qbr"> frontier models solve directly?</p>
+            <p class="sq-a"><a href="https://mbzuai-oryx.github.io/frontier-vision/" target="_blank" rel="noopener"><b>Hard Vision, Easy Vision</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><span class="sq-tag">Prior Work</span></p>
+          </div>
+        </li>
+        <li class="sq-item s2" aria-current="true">
+          <span class="sq-node" aria-hidden="true">Q2</span>
+          <div class="sq">
+            <p class="sq-q">Can frontier models autonomously build<br class="qbr"> vision systems to solve these problems?</p>
+            <p class="sq-a"><b class="grad">AutoCV-Bench</b><span class="sq-tag">This Work</span></p>
+          </div>
+        </li>
+        <li class="sq-item s3">
+          <span class="sq-node" aria-hidden="true">Q3</span>
+          <div class="sq">
+            <p class="sq-q">What harness design would help frontier<br class="qbr"> models build better vision systems?</p>
+            <p class="sq-a"><b>CV-Scientist</b><span class="sq-tag">Coming Soon</span></p>
+          </div>
+        </li>
+      </ol>
+      <p class="story-next"><span>AutoCV-Bench Overview</span></p>
+    </div>
+
+    <div class="intro">
+      <figure class="ip ip-a">
+        <div class="ip-head"><span class="pill">Direct Visual Inference</span><p class="ip-sub">Frontier model as <b>predictor</b></p></div>
+        <div class="ph pa"><img src="assets/fig1/query_wide.jpg" alt="Aerial view of a residential street with parked cars" width="880" height="490"><span class="tag tl">Query Image</span></div>
+        <div class="ip-model"><i class="varr top" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg></i><b>Frontier Model</b><span class="logos"><img src="assets/logos/openai.png" alt="GPT-6 Astra"><img src="assets/logos/claude.png" alt="Claude Fable 5.2"><img src="assets/logos/gemini.png" alt="Gemini 4 Neon"><img src="assets/logos/meta.png" alt="Muse Wonder Full"></span><small>One API call per image or video</small><i class="varr bot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg></i></div>
+        <div class="ph pa scan" role="img" aria-label="The frontier model's direct prediction on the same street; yellow circles mark the cars it missed">
+          <img class="s-base" src="assets/fig1/query_wide.jpg" alt="" width="880" height="490">
+          <img class="s-top" src="assets/fig1/predict_wide.jpg" alt="" width="880" height="490">
+          <i class="s-line" aria-hidden="true"></i>
+          <span class="tag tl">Prediction</span><span class="mk-miss"><i></i>Missed</span>
+        </div>
+        <ul class="ip-list">
+          <li class="ok"><span><b>Easy:</b> Semantic understanding</span></li>
+          <li class="no"><span><b>Hard:</b> Dense prediction, precise localization</span></li>
+          <li class="no"><span><b>Costly:</b> Up to 13× higher per-query cost</span></li>
+        </ul>
+      </figure>
+      <div class="ip-arrow" aria-hidden="true"><span class="flow-h"></span><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></div>
+      <figure class="ip ip-b">
+        <div class="ip-head"><span class="pill">Autonomous CV Engineering</span><p class="ip-sub">Frontier model as <b>engineer</b>, building a specialized vision system</p></div>
+        <div class="eng4">
+          <ul class="e-in">
+            <li><svg><use href="#i-doc"/></svg>Task Specification</li>
+            <li><svg><use href="#i-data"/></svg>Train / Val Data</li>
+            <li><svg><use href="#i-clock"/></svg>Compute Budget</li>
+          </ul>
+          <span class="e-arr" aria-hidden="true"></span>
+          <div class="cyc" role="img" aria-label="The frontier model drives the development loop: plan, implement, execute and interpret, then repeat">
+            <svg class="cyc-ring" viewBox="0 0 320 146" aria-hidden="true">
+              <path class="cr-base" d="M100 20H223A53 53 0 0 1 223 126H97A53 53 0 0 1 97 20Z"/>
+              <path class="cr-flow" d="M100 20H223A53 53 0 0 1 223 126H97A53 53 0 0 1 97 20Z"/>
+              <path class="cr-chev" d="M270 66l6 7 6-7"/><path class="cr-chev" d="M38 80l6-7 6 7"/>
+              <circle class="cr-dot" r="5"><animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.25;0.5;0.75;1" keyPoints="0;0.205;0.5;0.705;1" path="M100 20H223A53 53 0 0 1 223 126H97A53 53 0 0 1 97 20Z"/></circle>
+            </svg>
+            <div class="cyc-core"><b>Frontier Model</b><span class="logos"><img src="assets/logos/openai.png" alt=""><img src="assets/logos/claude.png" alt=""><img src="assets/logos/gemini.png" alt=""><img src="assets/logos/meta.png" alt=""></span></div>
+            <span class="cs" style="--k:0;left:100px;top:20px"><svg><use href="#i-plan"/></svg>Plan<i class="eye" title="looks at the data"><svg><use href="#i-oracle"/></svg></i></span>
+            <span class="cs" style="--k:1;left:220px;top:20px"><svg><use href="#i-impl"/></svg>Implement</span>
+            <span class="cs" style="--k:2;left:220px;top:126px"><svg><use href="#i-exec"/></svg>Execute</span>
+            <span class="cs" style="--k:3;left:100px;top:126px"><svg><use href="#i-intp"/></svg>Interpret<i class="eye" title="looks at the predictions"><svg><use href="#i-oracle"/></svg></i></span>
+          </div>
+        </div>
+        <div class="vo">
+          <p class="vo-h"><svg class="vo-ic"><use href="#i-oracle"/></svg><b>Visual Oracle</b><span>The model also inspects data and predictions</span></p>
+          <div class="vo-body">
+            <div class="vo-tabs" role="tablist" aria-label="Visual oracle steps">
+              <button type="button" role="tab" aria-selected="true" data-i="0"><span class="num">1</span><span><b>Build</b><small>Inspect data</small></span><i class="prog"></i></button>
+              <button type="button" role="tab" aria-selected="false" data-i="1"><span class="num">2</span><span><b>Audit</b><small>Inspect predictions</small></span><i class="prog"></i></button>
+              <button type="button" role="tab" aria-selected="false" data-i="2"><span class="num">3</span><span><b>Refine</b><small>Vision-to-code</small></span><i class="prog"></i></button>
+            </div>
+            <div class="vo-stage ph">
+              <img class="on" src="assets/fig1/build.jpg" alt="Raw aerial samples with ground-truth masks for the referring expressions building along the road and vehicle in the parking area" width="1200" height="585">
+              <img src="assets/fig1/audit.jpg" alt="Prediction overlay with zoomed circles showing missed small cars and two cars merged into one shape" width="1200" height="585">
+              <img src="assets/fig1/refine.jpg" alt="After the pipeline change, the previously missed cars are detected" width="1200" height="585">
+            </div>
+          </div>
+          <div class="vo-foot"><p class="vo-cap" id="vo-cap" aria-live="polite"></p><span class="vo-keys"><span><i class="k-g"></i>Ground Truth</span><span><i class="k-p"></i>Prediction</span><span><i class="k-y"></i>Missed</span></span></div>
+        </div>
+      </figure>
+      <div class="ip-arrow" aria-hidden="true"><span class="flow-h"></span><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></div>
+      <figure class="ip ip-c">
+        <div class="ip-head"><span class="pill">Deployable Specialist</span><p class="ip-sub">Task-adapted pipeline</p></div>
+        <div class="ph pc"><img src="assets/fig1/deploy_lot.jpg" alt="Parking lot with the specialist pipeline's car and bus masks" width="470" height="495" style="object-position:50% 80%"><span class="tag tl">Edge Deployment</span></div>
+        <ul class="ip-chips"><li>Fine-Tuned Detector</li><li>Multi-Stage Pipeline</li><li>Custom Representation Head</li></ul>
+        <div class="ph pc"><img src="assets/fig1/street_refined.jpg" alt="The street from the query image with the refined pipeline's predictions" width="730" height="394"><span class="tag tl">Edge Deployment</span></div>
+        <ul class="ip-list">
+          <li class="ok"><span><b>Lightweight:</b> Edge-ready</span></li>
+          <li class="ok"><span><b>Standalone:</b> No API calls at inference</span></li>
+          <li class="ok"><span><b>Amortized:</b> One-time development cost</span></li>
+        </ul>
+      </figure>
+    </div>
+
+    <dl class="stats">
+      <div><dt>46</dt><dd>CV Problems</dd></div>
+      <div><dt>6</dt><dd>Application Domains</dd></div>
+      <div><dt>77</dt><dd>Public Datasets</dd></div>
+      <div><dt>4</dt><dd>Frontier Models</dd></div>
+      <div><dt>2</dt><dd>Evaluation Settings</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="abstract" style="padding:8px 0 48px">
+  <div class="shell abstract">
+    <p>Frontier models understand images well, but as direct predictors they remain unreliable on precision-demanding vision tasks and costly at scale. <b>AutoCV-Bench</b> asks whether they can instead <b>build deployable vision systems</b>: 46 application-level problems, each with a human expert reference and a fixed compute budget, solved by four frontier models as an <span class="ag">Independent CV Agent</span> or as a <span class="ex">CV Expert</span> guiding a coding agent.</p>
+  </div>
+</section>
+
+<section class="section" id="settings">
+  <div class="shell">
+    <div class="head">
+      <h2>Method</h2>
+      <p class="lede">Each model receives the task specification, the raw training and validation data and a fixed compute budget, and delivers a pipeline scored on the hidden test set.</p>
+    </div>
+    <div class="set3">
+      <figure class="sp sp-a">
+        <div class="sp-head"><span class="pill">Independent CV Agent</span><p>One frontier model runs <b>every step</b></p></div>
+        <div class="sbx b-fm">
+          <div class="sbx-h"><b>Frontier Model</b><span class="logos"><img src="assets/logos/openai.png" alt="GPT-6 Astra"><img src="assets/logos/claude.png" alt="Claude Fable 5.2"><img src="assets/logos/gemini.png" alt="Gemini 4 Neon"><img src="assets/logos/meta.png" alt="Muse Wonder Full"></span></div>
+          <div class="sflow"><span class="sst" style="--k:0"><svg><use href="#i-plan"/></svg>Plan</span><i class="sch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></i><span class="sst" style="--k:1"><svg><use href="#i-impl"/></svg>Implement</span><i class="sch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></i><span class="sst" style="--k:2"><svg><use href="#i-exec"/></svg>Execute</span><i class="sch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></i><span class="sst" style="--k:3"><svg><use href="#i-intp"/></svg>Interpret</span></div>
+          <i class="sback" aria-hidden="true"></i>
+        </div>
+      </figure>
+      <figure class="sp sp-e">
+        <div class="sp-head"><span class="pill">CV Expert</span><p>The frontier model <b>plans and interprets</b>, a coding agent <b>implements and executes</b></p></div>
+        <div class="spair2">
+          <div class="sbx b-ex">
+            <div class="sbx-h"><b>Frontier Model</b><span class="logos"><img src="assets/logos/openai.png" alt="GPT-6 Astra"><img src="assets/logos/claude.png" alt="Claude Fable 5.2"><img src="assets/logos/gemini.png" alt="Gemini 4 Neon"><img src="assets/logos/meta.png" alt="Muse Wonder Full"></span></div>
+            <div class="sflow"><span class="sst" style="--k:0"><svg><use href="#i-plan"/></svg>Plan</span><span class="sst" style="--k:3"><svg><use href="#i-intp"/></svg>Interpret</span></div>
+          </div>
+          <div class="sarr" aria-hidden="true"><i class="r"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></i><i class="l"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></i></div>
+          <div class="sbx b-cd">
+            <div class="sbx-h"><b>Coding Agent</b><span class="logos"><img src="assets/logos/claude.png" alt=""></span><small>Claude Code · Sonnet 5.5</small></div>
+            <div class="sflow"><span class="sst" style="--k:1"><svg><use href="#i-impl"/></svg>Implement</span><span class="sst" style="--k:2"><svg><use href="#i-exec"/></svg>Execute</span></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="findings">
+  <div class="shell">
+    <div class="head"><h2>Key Findings</h2></div>
+    <div class="fx" id="fx"><div class="card fx-detail" id="fx-detail" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section class="section dark-band" id="benchmark">
+  <div class="shell">
+    <div class="head">
+      <h2>Benchmark</h2>
+      <p class="lede">46 application-level computer vision problems from 77 public datasets. Each has a human expert reference solution, a domain-standard metric and a fixed compute budget.</p>
+    </div>
+    <div class="bar-row">
+      <div class="seg" role="group" aria-label="Group problems by" id="group-seg">
+        <button type="button" data-k="cv" aria-pressed="true">CV Task</button>
+        <button type="button" data-k="ap" aria-pressed="false">Modeling Approach</button>
+        <button type="button" data-k="dom" aria-pressed="false">Domain</button>
+        <button type="button" data-k="vin" aria-pressed="false">Visual Input</button>
+      </div>
+      <span class="note" style="margin:0">Hover or tap a problem for details</span>
+    </div>
+    <div class="gal dk st" id="gal"></div>
+  </div>
+</section>
+
+<section class="section bm-more" id="coverage-construction">
+  <div class="shell">
+
+    <h3 class="sub-h">Benchmark Coverage</h3>
+    <div class="cv4">
+      <figure class="cvp cvp-a">
+        <span class="pill">CV Tasks</span>
+        <p class="cvp-big"><b>8</b><span>Task Categories</span></p>
+        <div class="cvp-bar" id="cv4-bar" role="img" aria-label="Share of the 46 problems in each CV task category"></div>
+        <ul class="cvp-chips" id="cv4-tasks"></ul>
+        <p class="cvp-foot"><b>72%</b> of problems span two or more categories</p>
+      </figure>
+      <figure class="cvp cvp-b">
+        <span class="pill">Visual Inputs</span>
+        <p class="cvp-big"><b>6</b><span>Input Types</span></p>
+        <div class="cvp-bar" id="cv4-vbar" role="img" aria-label="Share of the 46 problems for each visual input type"></div>
+        <ul class="cvp-chips" id="cv4-vin"></ul>
+        <p class="cvp-foot"><b>74%</b> of problems go beyond standard RGB still images</p>
+      </figure>
+      <figure class="cvp cvp-c">
+        <span class="pill">Application Domains</span>
+        <p class="cvp-big"><b>6</b><span>Application Domains</span></p>
+        <ul class="cvp-dom" id="cv4-dom"></ul>
+        <p class="cvp-foot"><b>6–11</b> problems in each domain</p>
+      </figure>
+      <figure class="cvp cvp-d">
+        <span class="pill">Practical Challenges</span>
+        <p class="cvp-big"><b>3</b><span>Challenge Types</span></p>
+        <div class="cvp-rings" id="cv4-ch"></div>
+        <ul class="cvp-chips" id="cv4-chips"></ul>
+        <p class="cvp-foot"><b>78%</b> of problems combine all three</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="results">
+  <div class="shell">
+    <div class="head">
+      <h2>Overall Performance</h2>
+      <p class="lede">Frontier models consistently build effective CV solutions across all 46 problems, and the best model changes with the evaluation setting.</p>
+    </div>
+    <div class="card res1">
+      <h3>How Each Model Changes from Independent CV Agent to CV Expert</h3>
+      <div class="res1-body">
+        <svg class="chart" id="slope" height="236" role="img" aria-label="For each frontier model, an arrow from its mean score as Independent CV Agent to its mean score as CV Expert, with the change and the human expert reference"></svg>
+        <div class="gapv" id="gap"></div>
+      </div>
+    </div>
+    <div class="card tbl" id="by-approach">
+      <div class="tbl-top"><h3>Results by Modeling Approach</h3><span class="scale-legend">Lowest<i id="t1-scale"></i>Highest</span></div>
+      <div class="tabs" role="tablist" aria-label="Modeling approach" id="tabs"></div>
+      <p class="tab-desc" id="tab-desc"></p>
+      <div class="scroll"><table class="res" id="restable"></table></div>
+      <p class="note">Native metric (↓ lower is better). Bold: best model in each setting. Shading as in Table 1 of the paper: each score relative to the best score in its row, including the human expert.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="styles">
+  <div class="shell">
+    <div class="head">
+      <h2>Distinct Model Problem-Solving Strategies</h2>
+      <p class="lede">We analyze how each model plans and directs development, revealing four distinct CV engineering strategies.<br>Each model's development traces are scored on four capabilities in two roles:</p>
+      <div class="capkey"><span class="ck s"><b>CV Scientist</b><span>P1 Problem diagnosis</span><span>P2 Experimental rigor</span></span><span class="ck e"><b>Systems Engineer</b><span>P3 Coding and debugging</span><span>P4 Pacing and engagement</span></span></div>
+    </div>
+    <div class="sty2">
+      <div class="card qd qdw">
+        <div class="qdw-chart">
+          <div class="qdw-h"><h3>CV Scientist vs. Systems Engineer</h3><span>Independent CV Agent</span></div>
+          <svg class="chart" id="quad" role="img" aria-label="Scatter of the four models by systems-engineer score and CV-scientist score, with each model's defining trait"></svg>
+        </div>
+        <div class="p5a">
+          <div class="p5a-h"><h3>From Independent CV Agent to CV Expert</h3><span class="p5a-key"><i class="o"></i>Agent<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5h17"/><path d="M25 5l-8-4.5v9z"/></svg>Expert</span></div>
+          <svg class="chart" id="p5a" role="img" aria-label="Problem diagnosis and experimental rigor for each model as Independent CV Agent and as CV Expert, and pacing versus engagement"></svg>
+          <p class="p5a-note">Delegating coding lifts diagnosis and rigor for <b>Neon</b>, <b>Astra</b> and <b>Muse</b>;<br><b>Fable</b> declines with shorter planning.</p>
+        </div>
+      </div>
+      <div class="card cmpw">
+        <h3>Strategies as CV Expert</h3>
+        <p class="sub">How each model directs architectural exploration, validation and compute</p>
+        <div class="cmp">
+          <div class="cmp-lab"><span></span><span>Model Exploration</span><span>Playbook</span><span>Planning Rounds</span><span>Cost per Run</span><span>Strength</span><span>Weakness</span></div>
+          <div class="cmp-col" style="--c:var(--m2t);--l:var(--m2);--f:var(--m2f)"><div class="cmp-h"><img src="assets/logos/gemini.png" alt=""><b>Kaggle Grandmaster</b><span>Gemini 4 Neon</span></div><div class="cc"><span class="k">Model Exploration</span><div class="cv"><b>Adds</b> new model families in <b>78%</b> of runs</div></div><div class="cc"><span class="k">Playbook</span><div class="cv"><div class="cchips"><span>Cross-family ensembling</span><span>Rigorous cross-validation</span><span>Test-time augmentation</span></div></div></div><div class="cc"><span class="k">Planning Rounds</span><div class="cv"><div class="cbar"><span class="tr"><i style="width:80%"></i></span></div></div></div><div class="cc"><span class="k">Cost per Run</span><div class="cv"><div class="cbar"><span class="tr"><i style="width:100%"></i></span><em>Highest</em></div></div></div><div class="cc pro"><span class="k">Strength</span><div class="cv">Highest CV Expert accuracy and shift robustness</div></div><div class="cc con"><span class="k">Weakness</span><div class="cv">Weak coding and pacing on its own</div></div></div>
+          <div class="cmp-col" style="--c:var(--m0t);--l:var(--m0);--f:var(--m0f)"><div class="cmp-h"><img src="assets/logos/openai.png" alt=""><b>Single-Model Minimalist</b><span>GPT-6 Astra</span></div><div class="cc"><span class="k">Model Exploration</span><div class="cv"><b>Sticks</b> to its initial model families in <b>53%</b> of runs</div></div><div class="cc"><span class="k">Playbook</span><div class="cv"><div class="cchips"><span>Refines one formulation</span><span class="neg">Rarely ensembles or cross-validates</span></div></div></div><div class="cc"><span class="k">Planning Rounds</span><div class="cv"><div class="cbar"><span class="tr"><i style="width:100%"></i></span><em>Most</em></div></div></div><div class="cc"><span class="k">Cost per Run</span><div class="cv"><div class="cbar"><span class="tr"><i style="width:89%"></i></span></div></div></div><div class="cc pro"><span class="k">Strength</span><div class="cv">Strong on custom model design</div></div><div class="cc con"><span class="k">Weakness</span><div class="cv">Less robust under hidden shift</div></div></div>
+          <div class="cmp-col" style="--c:var(--m1t);--l:var(--m1);--f:var(--m1f)"><div class="cmp-h"><img src="assets/logos/claude.png" alt=""><b>Fast Pragmatist</b><span>Claude Fable 5.2</span></div><div class="cc"><span class="k">Model Exploration</span><div class="cv"><b>Stays</b> within its initial model families in <b>66%</b> of runs</div></div><div class="cc"><span class="k">Playbook</span><div class="cv"><div class="cchips"><span>Established architectures (YOLO, ConvNeXt)</span><span>Straight to a round-1 baseline</span></div></div></div><div class="cc"><span class="k">Planning Rounds</span><div class="cv"><div class="cbar"><span class="tr"><i style="width:40%"></i></span><em>Fewest</em></div></div></div><div class="cc"><span class="k">Cost per Run</span><div class="cv"><div class="cbar"><span class="tr"><i style="width:74%"></i></span></div></div></div><div class="cc pro"><span class="k">Strength</span><div class="cv">Strongest Independent CV Agent</div></div><div class="cc con"><span class="k">Weakness</span><div class="cv">Stopping early limits CV Expert gains</div></div></div>
+          <div class="cmp-col" style="--c:var(--m3t);--l:var(--m3);--f:var(--m3f)"><div class="cmp-h"><img src="assets/logos/meta.png" alt=""><b>Budget-Conscious Standardizer</b><span>Muse Wonder Full</span></div><div class="cc"><span class="k">Model Exploration</span><div class="cv"><b>Uses</b> conventional pretrained backbones</div></div><div class="cc"><span class="k">Playbook</span><div class="cv"><div class="cchips"><span>Default recipes</span><span>Standard fine-tuning</span></div></div></div><div class="cc"><span class="k">Planning Rounds</span><div class="cv"><div class="cbar"><span class="tr"><i style="width:60%"></i></span></div></div></div><div class="cc"><span class="k">Cost per Run</span><div class="cv"><div class="cbar"><span class="tr"><i style="width:44%"></i></span><em>Lowest</em></div></div></div><div class="cc pro"><span class="k">Strength</span><div class="cv">Competitive when standard fine-tuning suffices</div></div><div class="cc con"><span class="k">Weakness</span><div class="cv">Behind on trained pipelines and hidden shift</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="oracle">
+  <div class="shell">
+    <div class="head vx-top">
+      <h2>Vision Helps Improve Vision</h2>
+      <p class="lede">We find that vision helps improve vision: frontier models deploy their own perception as a visual oracle to inspect data, audit predictions and turn what they see into code.</p>
+      <p class="vx-take"><span>Not replacing dedicated vision models,</span><span class="grad">but autonomously building better ones.</span></p>
+    </div>
+    <div class="card vx" id="vx-when"></div>
+    <div class="card vx" id="vx-ways"></div>
+  </div>
+</section>
+
+<section class="section" id="oracle-example" style="padding-top:0">
+  <div class="shell">
+
+    <div class="card ps" data-pose-story data-pace="auto" data-rate="0.9"></div>
+
+    <div class="card ps ct" data-container-story data-pace="auto" data-rate="0.9" style="margin-top:22px"></div>
+  </div>
+</section>
+
+<section class="section" id="citation">
+  <div class="shell">
+    <div class="head"><h2>BibTeX</h2></div>
+    <div class="bib">
+      <button class="copy" type="button" id="copy">Copy</button>
+<pre><code id="bibtex">@article{rasheed2026autocvbench,
+  title   = {AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?},
+  author  = {Rasheed, Hanoona and Kurpath, Mohammed Irfan and Abouelhadid, Mohamed Atef and
+             Deria, Ankan and Abuhani, Diaa Addeen and Hany, Mazen and Muhammad, Jaseel and
+             Maani, Fadillah Adamsyah and Zama, Md Haider and Ren, Bin and Shah, Mubarak and
+             Yang, Ming-Hsuan and Cholakkal, Hisham and Khan, Fahad Shahbaz and Khan, Salman},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer-inner">
+    <img src="assets/brand/mbzuai.svg" alt="MBZUAI">
+    <span>Mohamed bin Zayed University of Artificial Intelligence · Apertix · University of Central Florida · University of California, Merced</span>
+    <nav><a href="#" id="link-paper-2">Paper</a><a href="https://github.com/mbzuai-oryx/autocv-bench">Code &amp; Benchmark</a><a href="https://mbzuai-oryx.github.io/frontier-vision/">Hard Vision, Easy Vision</a><a href="#citation">Citation</a></nav>
+  </div>
+</footer>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script src="js/data.js"></script>
+<script src="js/table1.js"></script>
+<script src="js/main.js"></script>
+<script src="js/oracle.js"></script>
+<script src="js/countup.js"></script>
+<script src="js/pose_story.js"></script>
+<script src="js/container_story.js"></script>
+<script src="js/mobile.js"></script>
+</body>
 </html>
