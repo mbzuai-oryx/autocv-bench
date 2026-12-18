@@ -85,7 +85,6 @@
     }
     const d = document.createElement("div");
     d.className = "m-bib";
-    d.setAttribute("aria-hidden", "true");
     d.innerHTML = out.map((l, i) => `<span${i && i < out.length - 1 ? ' class="f"' : ""}>${esc(l)}</span>`).join("");
     box.append(d);
   }
@@ -127,10 +126,10 @@
     addMetric();
     if (tbl) new MutationObserver(addMetric).observe(tbl, { childList: true });
     addToggle();
-    bib();
     document.addEventListener("click", sheet);
     addEventListener("scroll", () => tip && tip.classList.remove("m-sheet"), { passive: true });
   }
+  bib();
   if (MQ.matches) setup();
   MQ.addEventListener("change", e => {
     if (e.matches) setup();
